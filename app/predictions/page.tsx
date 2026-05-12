@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import OptInModal from '@/components/OptInModal';
+import BlurGate from '@/components/BlurGate';
 
 const predictions = [
   { market: 'Will a major US tech company acquire a social media platform by Q4 2026?', tom: 'YES', odds: '+140', status: 'active', insight: 'The consolidation pressure is undeniable. Watch the balance sheets.' },
@@ -80,12 +80,15 @@ export default function PredictionsPage() {
 
       {/* Gate / Opt-in */}
       {!unlocked && (
-        <section className="py-16 border-t border-ink-border bg-ink-soft">
-          <div className="max-w-md mx-auto px-4">
-            <OptInModal
-              onSuccess={() => setUnlocked(true)}
+        <section className="py-16 border-t border-ink-border">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6">
+            <p className="text-white/40 text-sm text-center mb-6">Tom&apos;s full analysis and new prediction alerts are gated below.</p>
+            <BlurGate
+              bgImage="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1400&q=80"
+              height="h-[420px]"
               title="Unlock Tom's Full Analysis"
-              description="Get his reasoning behind each prediction — and be notified when he makes new Kalshi calls."
+              description="Get his reasoning behind each call — plus alerts when new Kalshi positions open."
+              onUnlock={() => setUnlocked(true)}
             />
           </div>
         </section>

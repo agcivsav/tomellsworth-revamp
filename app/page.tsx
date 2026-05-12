@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import OptInModal from '@/components/OptInModal';
+import BlurGate from '@/components/BlurGate';
 
 const webSeriesVideos = [
   { id: 'gFG-sFeZqbw', title: 'Bird Scooters on the Brink of Bankruptcy' },
@@ -217,64 +217,30 @@ export default function HomePage() {
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-white text-center mb-3">
           Tom&apos;s private take on <span className="gold-text">what most miss</span>
         </h2>
-        <p className="text-white/40 text-center max-w-xl mx-auto mb-12">Unlock Tom&apos;s unfiltered breakdown of current market signals, business strategy, and predictions — not published anywhere else.</p>
+        <p className="text-white/40 text-center max-w-xl mx-auto mb-10">
+          Unlock Tom&apos;s unfiltered breakdown of current market signals, business strategy, and predictions — not published anywhere else.
+        </p>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Left: teaser cards (blurred) */}
-          <div className="space-y-4">
-            {[
-              { label: 'Strategy Note', title: 'Why the next 18 months will separate real operators from pretenders', date: 'May 2026' },
-              { label: 'Market Signal', title: 'Three companies Tom is watching closely on Kalshi right now', date: 'May 2026' },
-              { label: 'Insider Take', title: 'What Vault 2026 speakers said that won\'t be in the recap', date: 'June 2026' },
-            ].map((item) => (
-              <div key={item.title} className="relative rounded-xl border border-ink-border overflow-hidden">
-                {/* Blurred content */}
-                <div className={`p-5 ${!unlocked ? 'blur-sm select-none pointer-events-none' : ''}`}>
-                  <div className="section-label mb-1">{item.label}</div>
-                  <h4 className="text-white font-semibold text-base mb-1">{item.title}</h4>
-                  <p className="text-white/30 text-sm">{item.date}</p>
-                  <p className="text-white/40 text-sm mt-3 leading-relaxed">
-                    Lorem ipsum dolor sit amet consectetur. Vestibulum at mauris cursus etiam. Cras tortor nunc duis lobortis lorem ultricies...
-                  </p>
-                </div>
-                {!unlocked && (
-                  <div className="absolute inset-0 bg-ink/40 backdrop-blur-[2px] flex items-center justify-center">
-                    <div className="flex items-center gap-2 bg-ink-card border border-gold/20 rounded-lg px-3 py-2">
-                      <svg className="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                      </svg>
-                      <span className="text-gold text-xs font-semibold">Unlock to Read</span>
-                    </div>
-                  </div>
-                )}
-              </div>
-            ))}
+        {unlocked ? (
+          <div className="card text-center max-w-lg mx-auto py-12">
+            <div className="w-14 h-14 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center mx-auto mb-5">
+              <svg className="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 className="font-display text-2xl font-bold text-white mb-2">You&apos;re In</h3>
+            <p className="text-white/40 text-sm mb-6 max-w-xs mx-auto">Tom&apos;s insider content is unlocked. Check your inbox for the full breakdown.</p>
+            <Link href="/consulting" className="btn-gold text-sm">Work Directly With Tom</Link>
           </div>
-
-          {/* Right: opt-in gate or unlocked message */}
-          <div className="flex items-center justify-center">
-            {unlocked ? (
-              <div className="card text-center max-w-sm w-full">
-                <div className="w-12 h-12 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
-                <h3 className="font-display text-xl font-bold text-white mb-2">You&apos;re In</h3>
-                <p className="text-white/40 text-sm mb-4">Tom&apos;s insider content is now unlocked. Check your inbox for the full breakdown.</p>
-                <Link href="/consulting" className="btn-gold text-sm">
-                  Work Directly With Tom
-                </Link>
-              </div>
-            ) : (
-              <OptInModal
-                onSuccess={() => setUnlocked(true)}
-                title="Unlock Tom's Insider Notes"
-                description="Phone + email required. Delivered directly — no social algorithm."
-              />
-            )}
-          </div>
-        </div>
+        ) : (
+          <BlurGate
+            bgImage="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1400&q=80"
+            height="h-[480px]"
+            title="Unlock Tom's Insider Notes"
+            description="Phone + email required. Delivered directly — no social algorithm, no fluff."
+            onUnlock={() => setUnlocked(true)}
+          />
+        )}
       </section>
 
       {/* Newsletter CTA */}
