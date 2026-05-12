@@ -3,25 +3,47 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-inter: 'Inter', system-ui, sans-serif;
+  --font-playfair: 'Playfair Display', Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #0A0B0E;
+    color: #FFFFFF;
+    font-family: var(--font-inter);
+    -webkit-font-smoothing: antialiased;
   }
+  * { box-sizing: border-box; }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@layer components {
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 bg-gold text-black font-bold text-sm tracking-wide px-6 py-3 rounded-lg hover:bg-gold-light transition-all duration-200 shadow-lg;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-gold/50 text-gold font-semibold text-sm tracking-wide px-6 py-3 rounded-lg hover:bg-gold/10 hover:border-gold transition-all duration-200;
+  }
+  .btn-red {
+    @apply inline-flex items-center justify-center gap-2 bg-crimson text-white font-bold text-sm tracking-wide px-6 py-3 rounded-lg hover:brightness-110 transition-all duration-200 shadow-lg;
+  }
+  .card {
+    @apply bg-ink-card border border-ink-border rounded-2xl p-6;
+  }
+  .section-label {
+    @apply text-gold text-xs font-bold uppercase tracking-[0.2em] mb-3;
+  }
+  .gold-text {
+    @apply bg-gold-gradient bg-clip-text text-transparent;
+  }
+  .blur-gate {
+    @apply relative overflow-hidden rounded-xl;
+  }
+  .blur-gate-overlay {
+    @apply absolute inset-0 backdrop-blur-md bg-ink/60 flex flex-col items-center justify-center z-10 rounded-xl;
+  }
+  .input-dark {
+    @apply w-full bg-ink-soft border border-ink-border text-white placeholder-white/30 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-gold/50 transition-colors;
   }
 }
